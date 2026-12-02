@@ -197,12 +197,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     clearBtn.addEventListener("click", () => {
+        if (playlistData.length === 0) {
+            alert("Плейлист уже пуст.");
+            return;
+        }
+
         if (confirm("Вы уверены, что хотите удалить все треки?")) {
             playlistData = [];
             savePlaylistToStorage();
             renderPlaylist();
         }
     });
-
-    renderPlaylist();
 });
